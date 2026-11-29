@@ -6,12 +6,15 @@ import com.x0j3m.model.entity.PoliticianEntity;
 import com.x0j3m.model.mapper.PoliticianMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.persistence.OptimisticLockException;
 import jakarta.security.enterprise.SecurityContext;
+import jakarta.ws.rs.InternalServerErrorException;
 import jakarta.ws.rs.NotFoundException;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -73,7 +76,6 @@ public class PoliticianService {
 
     public String createPolitician(PoliticianEntity politicianEntity) {
         String userName = securityContext.getCallerPrincipal().getName();
-
         String op = existsById(politicianEntity.getId()) ? "UPDATE" : "CREATE";
 
         if (checkIsAdminOrOwner(securityContext, politicianEntity.getUser().getUsername())) {

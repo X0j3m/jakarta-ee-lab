@@ -6,7 +6,7 @@
     --text-main: #0f172a;
     --text-muted: #64748b;
     --text-light: #334155;
-    --primary: #2563eb;
+    --primary: #3268f5;
     --primary-hover: #1d4ed8;
     --danger: #dc2626;
     --danger-hover: #b91c1c;
@@ -364,8 +364,11 @@ form.container button[type="submit"]:hover {
     transition: background-color 0.2s ease;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+main a.btn-primary:hover {
     background-color: var(--primary-hover);
+    color: #ffffff;
+    text-decoration: none;
 }
 
 body > header .user-info {
@@ -406,4 +409,165 @@ body > header .user-info .btn-logout {
 
 body > header .user-info .btn-logout:hover {
     background-color: var(--danger-hover);
+}
+
+.alert {
+    max-width: 560px;
+    padding: 0.95rem 1.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.alert-danger {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--danger);
+}
+
+.alert-danger::before {
+    content: "⚠";
+    font-size: 1.2rem;
+    color: var(--danger);
+    flex-shrink: 0;
+}
+
+.alert ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.field-error {
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+}
+
+form.container > div.form-alert {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 6px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid var(--danger);
+    color: #991b1b;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+form.container > div.form-alert .form-alert-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--danger);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+form.container > div.form-alert .form-alert-content p {
+    margin: 0;
+    font-weight: 500;
+}
+
+form.container > div.form-alert .form-alert-content p + p {
+    margin-top: 0.35rem;
+}
+
+.field-error {
+    color: var(--danger);
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-top: 0.3rem;
+}
+
+form.container > div.form-alert .form-alert-content {
+    flex: 1;
+}
+
+form.container > div.form-alert .db-conflict-details {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #fca5a5;
+    font-size: 0.86rem;
+}
+
+form.container > div.form-alert .db-conflict-details h4 {
+    margin: 0 0 0.4rem 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #7f1d1d;
+}
+
+form.container > div.form-alert .db-conflict-details ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+form.container > div.form-alert .db-conflict-details li {
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+form.container > div.form-alert .db-conflict-details li + li {
+    margin-top: 0.2rem;
+}
+
+form.container input[type="submit"],
+form.container input[type="submit"].btn,
+form.container button[type="submit"],
+form.container button[type="submit"].btn {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+form.container input[type="submit"]:hover,
+form.container input[type="submit"].btn:hover,
+form.container button[type="submit"]:hover,
+form.container button[type="submit"].btn:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+main header + div,
+main header + form > div {
+    background-color: var(--bg-card);
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem 2rem;
+}
+
+main header + div > div,
+main header + form > div > div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f5f9;
 }

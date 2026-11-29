@@ -7,7 +7,7 @@
 
     <f:metadata>
         <f:viewParam name="id" value="#{politicianFormJsf.id}" required="false"/>
-        <f:viewAction action="#{politicianFormJsf.init()}"/>
+        <f:viewAction action="#{politicianFormJsf.init()}" onPostback="false"/>
     </f:metadata>
 
     <ui:define name="content">
@@ -15,18 +15,46 @@
             #{msg['politician.form.title']}
         </h2>
 
-        <!-- Opcjonalnie: globalne komunikaty (np. błędy spoza konkretnych pól) -->
-        <h:messages globalOnly="true" style="color: red;"/>
+        <h:form id="politicianForm" styleClass="container" includeViewParams="true">
 
-        <h:form id="politicianForm" styleClass="container" enctype="multipart/form-data">
+            <h:panelGroup layout="block" styleClass="form-alert form-alert-error"
+                          rendered="#{not empty facesContext.messageList}">
+                <div class="form-alert-icon">!</div>
+                <div class="form-alert-content">
+                    <h:messages globalOnly="true" layout="table"/>
+
+                    <h:panelGroup layout="block" styleClass="db-conflict-details"
+                                  rendered="#{politicianFormJsf.dbPolitician != null}">
+                        <h4>#{msg['db.state']}:</h4>
+                        <h4>#{msg['politician.version']} #{politicianFormJsf.dbPolitician.version}</h4>
+                        <ul>
+                            <li><strong>#{msg['politician.name']}:</strong> #{politicianFormJsf.dbPolitician.name}</li>
+                            <li><strong>#{msg['politician.surname']}:</strong> #{politicianFormJsf.dbPolitician.surname}</li>
+                            <li><strong>#{msg['politician.birthDate']}:</strong> #{politicianFormJsf.dbPolitician.birthDate}</li>
+                            <li><strong>#{msg['politician.constituency']}:</strong> #{politicianFormJsf.dbPolitician.constituency}</li>
+                            <li><strong>#{msg['politician.party']}:</strong> #{politicianFormJsf.dbPolitician.politicalParty.name}</li>
+                        </ul>
+                    </h:panelGroup>
+                </div>
+            </h:panelGroup>
+
             <div>
                 <h:outputLabel for="id" value="#{msg['party.id']}:"/>
                 <h:inputText id="id" value="#{politicianFormJsf.politician.id}"
                              disabled="#{politicianFormJsf.exists}"
+                             styleClass="uppercase"
                              required="true"
                              requiredMessage="#{msg['validation.required']}">
                 </h:inputText>
-                <h:message for="id" style="color: red;"/>
+                <h:message for="id" styleClass="field-error"/>
+            </div>
+            <div>
+                <h:outputLabel for="version" value="#{msg['politician.version']}:"/>
+                <h:inputText id="version" value="#{politicianFormJsf.politician.version}"
+                             disabled="true">
+                    <f:validateLongRange minimum="0"/>
+                </h:inputText>
+                <h:message for="version" styleClass="field-error"/>
             </div>
             <div>
                 <h:outputLabel for="name" value="#{msg['politician.name']}:"/>
@@ -34,7 +62,7 @@
                              required="true"
                              requiredMessage="#{msg['validation.required']}">
                 </h:inputText>
-                <h:message for="name" style="color: red;"/>
+                <h:message for="name" styleClass="field-error"/>
             </div>
             <div>
                 <h:outputLabel for="surname" value="#{msg['politician.surname']}:"/>
@@ -42,17 +70,17 @@
                              required="true"
                              requiredMessage="#{msg['validation.required']}">
                 </h:inputText>
-                <h:message for="surname" style="color: red;"/>
+                <h:message for="surname" styleClass="field-error"/>
             </div>
             <div>
-                <h:outputLabel for="birthDate" value="#{msg['politician.birthDate']}:"/>
+                <h:outputLabel for="birthDate" value="#{msg['politician.birthDate']} (#{msg['politician.birthDate.format']}):"/>
                 <h:inputText id="birthDate" value="#{politicianFormJsf.politician.birthDate}"
                              required="true"
                              requiredMessage="#{msg['validation.required']}"
                              converterMessage="#{msg['validation.dateFormat']}">
                     <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
                 </h:inputText>
-                <h:message for="birthDate" style="color: red;"/>
+                <h:message for="birthDate" styleClass="field-error"/>
             </div>
             <div>
                 <h:outputLabel for="constituency" value="#{msg['politician.constituency']}:"/>
@@ -63,7 +91,7 @@
                              validatorMessage="#{msg['validation.constituencyRange']}">
                     <f:validateLongRange minimum="1"/>
                 </h:inputText>
-                <h:message for="constituency" style="color: red;"/>
+                <h:message for="constituency" styleClass="field-error"/>
             </div>
             <div>
                 <h:outputLabel for="politicalPartySelect" value="#{msg['politician.party']}:"/>
@@ -76,7 +104,7 @@
                                    itemLabel="#{party.name}"
                                    itemValue="#{party}"/>
                 </h:selectOneMenu>
-                <h:message for="politicalPartySelect" style="color: red;"/>
+                <h:message for="politicalPartySelect" styleClass="field-error"/>
             </div>
             <h:panelGroup layout="block" rendered="#{politicianFormJsf.canEditOwner()}">
                 <h:outputLabel for="userSelect" value="#{msg['politician.owner']}:"/>
@@ -89,7 +117,7 @@
                                    itemLabel="#{user.username}"
                                    itemValue="#{user.id}"/>
                 </h:selectOneMenu>
-                <h:message for="userSelect" style="color: red;"/>
+                <h:message for="userSelect" styleClass="field-error"/>
             </h:panelGroup>
 
             <h:commandButton value="#{msg['common.save']}" action="#{politicianFormJsf.save}"/>

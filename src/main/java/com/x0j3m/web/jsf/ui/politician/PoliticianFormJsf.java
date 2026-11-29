@@ -7,6 +7,7 @@ import com.x0j3m.security.PermissionsChecker;
 import com.x0j3m.service.PoliticalPartyService;
 import com.x0j3m.service.PoliticianService;
 import com.x0j3m.service.UserService;
+import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -19,6 +20,7 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.security.Principal;
 import java.util.List;
+import java.util.ResourceBundle;
 import java.util.UUID;
 
 @Named
@@ -46,6 +48,9 @@ public class PoliticianFormJsf implements Serializable {
 
     @Getter
     private List<UserEntity> users;
+
+    @Getter
+    private PoliticianEntity dbPolitician = null;
 
     @Getter
     private boolean exists;
@@ -92,17 +97,45 @@ public class PoliticianFormJsf implements Serializable {
     }
 
     public String save() {
-        try {
-            politicianService.createPolitician(politician);
-        } catch (Exception ignored) {
-        }
-
         if (selectedUserId != null) {
             UserEntity user = userService.fetchUserEntityById(selectedUserId);
             politician.setUser(user);
         }
 
-        return "/jsf/political_party__view.xhtml?id=" + politician.getPoliticalParty().getId() + "&faces-redirect=true";
+        try {
+            politicianService.createPolitician(politician);
+            return "/jsf/political_party__view.xhtml?id=" + politician.getPoliticalParty().getId() + "&faces-redirect=true";
+        } catch (Exception e) {
+            if (isOptimisticLockException(e)) {
+                FacesContext context = FacesContext.getCurrentInstance();
+
+                try {
+                    ResourceBundle bundle = context.getApplication().getResourceBundle(context, "msg");
+                    if (bundle != null && bundle.containsKey("error.optimisticLock")) {
+                        String errorMessage = bundle.getString("error.optimisticLock");
+                        context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, errorMessage, null));
+                    }
+                } catch (Exception ignored) {}
+
+                this.dbPolitician = politicianService.fetchByIdEntity(politician.getId());
+                if (this.dbPolitician != null) {
+                    this.politician.setVersion(this.dbPolitician.getVersion());
+                }
+
+                return null;
+            }
+            throw e;
+        }
+    }
+
+    private boolean isOptimisticLockException(Throwable throwable) {
+        while (throwable != null) {
+            if (throwable instanceof jakarta.persistence.OptimisticLockException) {
+                return true;
+            }
+            throwable = throwable.getCause();
+        }
+        return false;
     }
 
     public boolean canEditOwner() {

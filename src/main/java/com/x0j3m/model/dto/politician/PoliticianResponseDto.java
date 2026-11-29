@@ -2,13 +2,18 @@ package com.x0j3m.model.dto.politician;
 
 import lombok.Builder;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 @Builder
 public record PoliticianResponseDto(
         String id,
+        String version,
         String name,
         String surname,
-        String birthDate,
+        LocalDate birthDate,
         String constituency,
         String politicalParty,
-        String user
+        String user,
+        LocalDateTime modificationDate
 ) {}

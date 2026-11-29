@@ -24,6 +24,7 @@
                 <h:column styleClass="table">
                     <f:facet name="header">#{msg['party.foundationDate']}</f:facet>
                     <h:outputText id="foundationDateValue" value="#{politicalParty.foundationDate}">
+                        <f:convertDateTime type="localDate" pattern="dd.MM.yyyy" />
                         <f:passThroughAttribute name="data-foundationDate" value="#{politicalParty.foundationDate}"/>
                     </h:outputText>
                 </h:column>
@@ -34,13 +35,11 @@
                     </h:outputText>
                 </h:column>
                 <h:column styleClass="table">
-                    <f:facet name="header">#{msg['common.view']}</f:facet>
                     <h:link id="viewLink" outcome="/jsf/political_party__view.xhtml" value="#{msg['common.view']}">
                         <f:param name="id" value="#{politicalParty.id}"/>
                     </h:link>
                 </h:column>
                 <h:column styleClass="table" rendered="#{request.isUserInRole('admin')}">
-                    <f:facet name="header">#{msg['common.delete']}</f:facet>
                     <h:commandButton id="deleteButton" styleClass="btn" value="#{msg['common.delete']}"
                                      action="#{politicalPartyJsfList.deletePoliticalParty(politicalParty.id)}">
                         <f:ajax execute="@this" render="@form"/>

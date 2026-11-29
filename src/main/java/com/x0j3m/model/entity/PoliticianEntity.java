@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -19,6 +20,9 @@ public class PoliticianEntity {
     @Id
     @EqualsAndHashCode.Include
     private UUID id;
+    @Version
+    @Column(name = "version")
+    private int version = 1;
     @Column(name = "name")
     private String name;
     @Column(name = "surname")
@@ -33,6 +37,15 @@ public class PoliticianEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private UserEntity user;
+
+    private LocalDateTime modificationDate;
+
+    @PrePersist
+    @PreUpdate
+    private void update() {
+        this.modificationDate = LocalDateTime.now();
+    }
+
 
     @Override
     public String toString() {

@@ -22,7 +22,7 @@ public class PoliticalPartyMapper {
         return PoliticalPartyResponseDto.builder()
                 .id(politicalPartyEntity.getId().toString())
                 .name(politicalPartyEntity.getName())
-                .foundationDate(String.valueOf(politicalPartyEntity.getFoundationDate()))
+                .foundationDate(politicalPartyEntity.getFoundationDate())
                 .orientation(politicalPartyEntity.getOrientation().toString().substring(0, 1).toUpperCase()
                         +
                         politicalPartyEntity.getOrientation().toString().substring(1).toLowerCase())

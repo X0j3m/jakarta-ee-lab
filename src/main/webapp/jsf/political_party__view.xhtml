@@ -23,7 +23,7 @@
                     <strong>
                         #{msg['party.id']}:
                     </strong>
-                    <span>
+                    <span class="uppercase">
                         <h:outputText value="#{politicalPartyJsfElement.politicalParty.id}"/>
                     </span>
                 </div>
@@ -40,7 +40,9 @@
                         #{msg['party.foundationDate']}:
                     </strong>
                     <span>
-                        <h:outputText value="#{politicalPartyJsfElement.politicalParty.foundationDate}"/>
+                        <h:outputText value="#{politicalPartyJsfElement.politicalParty.foundationDate}">
+                            <f:convertDateTime type="localDate" pattern="dd.MM.yyyy"/>
+                        </h:outputText>
                     </span>
                 </div>
                 <div>
@@ -51,17 +53,10 @@
                         <h:outputText value="#{politicalPartyJsfElement.politicalParty.orientation}"/>
                     </span>
                 </div>
-                <div>
-                    <strong>
-                        #{msg['party.members']}:
-                    </strong>
-                    <span>
-                        <h:outputText value="#{politicalPartyJsfElement.politicalParty.politicians.size()}"/>
-                    </span>
-                </div>
             </div>
 
-            <h:dataTable styleClass="table" id="politicians" value="#{politicalPartyJsfElement.politicalParty.politicians}" var="politician">
+            <h:dataTable styleClass="table" id="politicians"
+                         value="#{politicalPartyJsfElement.politicalParty.politicians}" var="politician">
                 <h:column styleClass="table">
                     <f:facet name="header">#{msg['politician.name']}</f:facet>
                     <h:outputText id="nameValue" value="#{politician.name}">
@@ -77,29 +72,40 @@
                 <h:column styleClass="table">
                     <f:facet name="header">#{msg['politician.birthDate']}</f:facet>
                     <h:outputText id="birthDateValue" value="#{politician.birthDate}">
+                        <f:convertDateTime type="localDate" pattern="dd.MM.yyyy"/>
                         <f:passThroughAttribute name="data-birthDate" value="#{politician.birthDate}"/>
                     </h:outputText>
                 </h:column>
+                <!--                <h:column styleClass="table">-->
+                <!--                    <f:facet name="header">#{msg['politician.constituency']}</f:facet>-->
+                <!--                    <h:outputText id="constituencyValue" value="#{politician.constituency}">-->
+                <!--                        <f:passThroughAttribute name="data-constituency" value="#{politician.constituency}"/>-->
+                <!--                    </h:outputText>-->
+                <!--                </h:column>-->
                 <h:column styleClass="table">
-                    <f:facet name="header">#{msg['politician.constituency']}</f:facet>
-                    <h:outputText id="constituencyValue" value="#{politician.constituency}">
-                        <f:passThroughAttribute name="data-constituency" value="#{politician.constituency}"/>
+                    <f:facet name="header">#{msg['politician.version']}</f:facet>
+                    <h:outputText id="versionValue" value="#{politician.version}">
+                        <f:passThroughAttribute name="data-version" value="#{politician.version}"/>
                     </h:outputText>
                 </h:column>
                 <h:column styleClass="table">
-                    <f:facet name="header">#{msg['common.view']}</f:facet>
+                    <f:facet name="header">#{msg['politician.modificationDate']}</f:facet>
+                    <h:outputText id="modificationDateValue" value="#{politician.modificationDate}">
+                        <f:convertDateTime type="localDateTime" pattern="HH:mm:ss dd.MM.yyyy"/>
+                        <f:passThroughAttribute name="data-modificationDate" value="#{politician.modificationDate}"/>
+                    </h:outputText>
+                </h:column>
+                <h:column styleClass="table">
                     <h:link id="viewLink" outcome="/jsf/politician__view.xhtml" value="#{msg['common.view']}">
                         <f:param name="id" value="#{politician.id}"/>
                     </h:link>
                 </h:column>
                 <h:column styleClass="table">
-                    <f:facet name="header">#{msg['common.edit']}</f:facet>
                     <h:link id="editLink" outcome="/jsf/politician__create.xhtml" value="#{msg['common.edit']}">
                         <f:param name="id" value="#{politician.id}"/>
                     </h:link>
                 </h:column>
                 <h:column styleClass="table">
-                    <f:facet name="header">#{msg['common.delete']}</f:facet>
                     <h:commandButton id="deleteButton" styleClass="btn" value="#{msg['common.delete']}"
                                      action="#{politicalPartyJsfElement.deletePolitician(politician.id)}">
                         <f:ajax execute="@this" render="@form"/>
@@ -108,7 +114,8 @@
             </h:dataTable>
         </h:form>
 
-        <h:link id="createLink" styleClass="btn-primary" outcome="/jsf/politician__create.xhtml" value="#{msg['common.create']}"/>
+        <h:link id="createLink" styleClass="btn-primary" outcome="/jsf/politician__create.xhtml"
+                value="#{msg['common.create']}"/>
 
     </ui:define>
 </ui:composition>

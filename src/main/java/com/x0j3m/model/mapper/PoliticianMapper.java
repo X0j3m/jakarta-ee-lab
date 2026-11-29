@@ -13,6 +13,7 @@ public class PoliticianMapper {
     public static PoliticianEntity toEntity(UUID id, UUID politicalPartyId, UUID userId, PoliticianRequestDto politicianDto) {
         return PoliticianEntity.builder()
                 .id(id)
+                .version(Integer.parseInt(politicianDto.version()))
                 .name(politicianDto.name())
                 .surname(politicianDto.surname())
                 .birthDate(LocalDate.parse(politicianDto.birthDate()))
@@ -25,12 +26,14 @@ public class PoliticianMapper {
     public static PoliticianResponseDto toDto(PoliticianEntity politicianEntity) {
         return PoliticianResponseDto.builder()
                 .id(String.valueOf(politicianEntity.getId()))
+                .version(String.valueOf(politicianEntity.getVersion()))
                 .name(politicianEntity.getName())
                 .surname(politicianEntity.getSurname())
-                .birthDate(String.valueOf(politicianEntity.getBirthDate()))
+                .birthDate(politicianEntity.getBirthDate())
                 .constituency(String.valueOf(politicianEntity.getConstituency()))
                 .politicalParty(String.valueOf(politicianEntity.getPoliticalParty().getId()))
                 .user(String.valueOf(politicianEntity.getUser().getId()))
+                .modificationDate(politicianEntity.getModificationDate())
                 .build();
     }
 }

@@ -4,6 +4,9 @@ import com.x0j3m.model.entity.PoliticianEntity;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 import lombok.NoArgsConstructor;
 
@@ -18,9 +21,20 @@ public class PoliticianRepository {
     @PersistenceContext(unitName = "H2PersistenceUnit")
     private EntityManager entityManager;
 
+//    @Transactional
+//    public List<PoliticianEntity> getAll() {
+//        return entityManager.createQuery("SELECT p FROM PoliticianEntity p ORDER BY p.id", PoliticianEntity.class).getResultList();
+//    }
+
     @Transactional
     public List<PoliticianEntity> getAll() {
-        return entityManager.createQuery("SELECT p FROM PoliticianEntity p ORDER BY p.id", PoliticianEntity.class).getResultList();
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<PoliticianEntity> cq = cb.createQuery(PoliticianEntity.class);
+        Root<PoliticianEntity> root = cq.from(PoliticianEntity.class);
+
+        cq.select(root).orderBy(cb.asc(root.get("id")));
+
+        return entityManager.createQuery(cq).getResultList();
     }
 
     @Transactional
@@ -33,15 +47,31 @@ public class PoliticianRepository {
                 .getResultList();
     }
 
+//    @Transactional
+//    public List<PoliticianEntity> getAllByPartyIdAndUsername(UUID partyId, String username) {
+//        return entityManager.createQuery(
+//                        "SELECT p FROM PoliticianEntity p WHERE p.politicalParty.id = :partyId AND p.user.username = :username",
+//                        PoliticianEntity.class
+//                )
+//                .setParameter("partyId", partyId)
+//                .setParameter("username", username)
+//                .getResultList();
+//    }
+
     @Transactional
     public List<PoliticianEntity> getAllByPartyIdAndUsername(UUID partyId, String username) {
-        return entityManager.createQuery(
-                        "SELECT p FROM PoliticianEntity p WHERE p.politicalParty.id = :partyId AND p.user.username = :username",
-                        PoliticianEntity.class
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<PoliticianEntity> cq = cb.createQuery(PoliticianEntity.class);
+        Root<PoliticianEntity> root = cq.from(PoliticianEntity.class);
+
+        cq.select(root).where(
+                cb.and(
+                        cb.equal(root.get("politicalParty").get("id"), partyId),
+                        cb.equal(root.get("user").get("username"), username)
                 )
-                .setParameter("partyId", partyId)
-                .setParameter("username", username)
-                .getResultList();
+        );
+
+        return entityManager.createQuery(cq).getResultList();
     }
 
     @Transactional

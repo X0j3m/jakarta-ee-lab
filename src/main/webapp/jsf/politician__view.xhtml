@@ -21,8 +21,16 @@
                 <strong>
                     #{msg['party.id']}:
                 </strong>
-                <span>
+                <span class="uppercase">
                     <h:outputText value="#{politicianJsfElement.politician.id}"/>
+                </span>
+            </div>
+            <div>
+                <strong>
+                    #{msg['politician.version']}:
+                </strong>
+                <span>
+                    <h:outputText value="#{politicianJsfElement.politician.version}"/>
                 </span>
             </div>
             <div>
@@ -61,8 +69,16 @@
                 <strong>
                     #{msg['politician.userId']}:
                 </strong>
-                <span>
+                <span class="uppercase">
                     <h:outputText value="#{politicianJsfElement.politician.user}"/>
+                </span>
+            </div>
+            <div>
+                <strong>
+                    #{msg['politician.modificationDate']}:
+                </strong>
+                <span>
+                    <h:outputText value="#{politicianJsfElement.politician.modificationDate}"/>
                 </span>
             </div>
         </div>
