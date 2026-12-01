@@ -73,7 +73,7 @@
                 <h:message for="surname" styleClass="field-error"/>
             </div>
             <div>
-                <h:outputLabel for="birthDate" value="#{msg['politician.birthDate']} (#{msg['politician.birthDate.format']}):"/>
+                <h:outputLabel for="birthDate" value="#{msg['politician.birthDate']} (#{msg['date.format']}):"/>
                 <h:inputText id="birthDate" value="#{politicianFormJsf.politician.birthDate}"
                              required="true"
                              requiredMessage="#{msg['validation.required']}"

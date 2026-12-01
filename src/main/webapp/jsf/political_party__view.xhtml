@@ -7,7 +7,7 @@
 
     <f:metadata>
         <f:viewParam name="id" value="#{politicalPartyJsfElement.id}" required="true"/>
-        <f:viewAction action="#{politicalPartyJsfElement.init()}"/>
+        <f:viewAction action="#{politicalPartyJsfElement.init()}" onPostback="false"/>
     </f:metadata>
 
     <ui:define name="content">
@@ -37,7 +37,7 @@
                 </div>
                 <div>
                     <strong>
-                        #{msg['party.foundationDate']}:
+                        #{msg['party.foundationDate']} #{msg['date.format']}:
                     </strong>
                     <span>
                         <h:outputText value="#{politicalPartyJsfElement.politicalParty.foundationDate}">
@@ -54,6 +54,55 @@
                     </span>
                 </div>
             </div>
+
+            <!-- Panel filtrowania polityków -->
+            <h:panelGroup id="filterPanel" layout="block" styleClass="filter-box">
+                <div class="filter-grid">
+                    <div>
+                        <h:outputLabel for="filterName" value="#{msg['politician.name']}:"/>
+                        <h:inputText id="filterName" value="#{politicalPartyJsfElement.filterName}"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterSurname" value="#{msg['politician.surname']}:"/>
+                        <h:inputText id="filterSurname" value="#{politicalPartyJsfElement.filterSurname}"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterBirthDate" value="#{msg['politician.birthDate']}:"/>
+                        <h:inputText id="filterBirthDate" value="#{politicalPartyJsfElement.filterBirthDate}"
+                                     converterMessage="#{msg['validation.dateFormat']}">
+                            <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        <h:message for="filterBirthDate" styleClass="field-error"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterConstituency" value="#{msg['politician.constituency']}:"/>
+                        <h:inputText id="filterConstituency" value="#{politicalPartyJsfElement.filterConstituency}"
+                                     converterMessage="#{msg['validation.numberFormat']}"/>
+                        <h:message for="filterConstituency" styleClass="field-error"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterUser" value="#{msg['politician.owner']}:"/>
+                        <h:selectOneMenu id="filterUser" value="#{politicalPartyJsfElement.filterUserId}">
+                            <f:selectItem itemLabel="---" itemValue="#{null}"/>
+                            <f:selectItems value="#{politicalPartyJsfElement.users}"
+                                           var="user"
+                                           itemLabel="#{user.username}"
+                                           itemValue="#{user.id}"/>
+                        </h:selectOneMenu>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <h:commandButton id="filterButton" styleClass="btn-primary" value="#{msg['common.filter']}"
+                                     action="#{politicalPartyJsfElement.filter}">
+                        <f:ajax execute="filterPanel" render="politicians filterPanel"/>
+                    </h:commandButton>
+                    <h:commandButton id="clearFilterButton" styleClass="btn-secondary" value="#{msg['common.clear']}"
+                                     action="#{politicalPartyJsfElement.clearFilter}">
+                        <f:ajax execute="@this" render="politicians filterPanel"/>
+                    </h:commandButton>
+                </div>
+            </h:panelGroup>
 
             <h:dataTable styleClass="table" id="politicians"
                          value="#{politicalPartyJsfElement.politicalParty.politicians}" var="politician">
@@ -76,12 +125,6 @@
                         <f:passThroughAttribute name="data-birthDate" value="#{politician.birthDate}"/>
                     </h:outputText>
                 </h:column>
-                <!--                <h:column styleClass="table">-->
-                <!--                    <f:facet name="header">#{msg['politician.constituency']}</f:facet>-->
-                <!--                    <h:outputText id="constituencyValue" value="#{politician.constituency}">-->
-                <!--                        <f:passThroughAttribute name="data-constituency" value="#{politician.constituency}"/>-->
-                <!--                    </h:outputText>-->
-                <!--                </h:column>-->
                 <h:column styleClass="table">
                     <f:facet name="header">#{msg['politician.version']}</f:facet>
                     <h:outputText id="versionValue" value="#{politician.version}">

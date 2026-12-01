@@ -6,15 +6,13 @@ import com.x0j3m.model.entity.PoliticianEntity;
 import com.x0j3m.model.mapper.PoliticianMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.persistence.OptimisticLockException;
 import jakarta.security.enterprise.SecurityContext;
-import jakarta.ws.rs.InternalServerErrorException;
 import jakarta.ws.rs.NotFoundException;
 import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -35,6 +33,17 @@ public class PoliticianService {
                 .stream()
                 .map(PoliticianMapper::toDto)
                 .toList();
+    }
+
+    public List<PoliticianEntity> fetchFilteredByPartyIdEntity(
+            UUID partyId,
+            String name,
+            String surname,
+            LocalDate birthDate,
+            Integer constituency,
+            UUID userId) {
+        return politicianRepository.findFilteredByParty(
+                partyId, name, surname, birthDate, constituency, userId);
     }
 
     public PoliticianResponseDto fetchById(UUID id) {

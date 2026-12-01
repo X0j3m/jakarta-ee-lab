@@ -3,10 +3,12 @@ package com.x0j3m.web.jsf.ui.politicalParty;
 import com.x0j3m.model.dto.politicalParty.PoliticalPartyResponseDto;
 import com.x0j3m.model.dto.politician.PoliticianResponseDto;
 import com.x0j3m.model.entity.PoliticalPartyEntity;
+import com.x0j3m.model.entity.UserEntity;
 import com.x0j3m.model.mapper.PoliticalPartyMapper;
 import com.x0j3m.security.PermissionsChecker;
 import com.x0j3m.service.PoliticalPartyService;
 import com.x0j3m.service.PoliticianService;
+import com.x0j3m.service.UserService;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
@@ -18,6 +20,7 @@ import lombok.Setter;
 
 import java.io.IOException;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,6 +32,8 @@ public class PoliticalPartyJsfElement implements Serializable {
     @Inject
     private PoliticianService politicianService;
     @Inject
+    private UserService userService;
+    @Inject
     private SecurityContext securityContext;
 
     @Getter
@@ -39,15 +44,45 @@ public class PoliticalPartyJsfElement implements Serializable {
 //    @Getter
 //    private List<PoliticianResponseDto> politicians;
 
+    @Getter
+    private List<UserEntity> users;
+
+    @Getter
+    @Setter
+    private String filterName;
+    @Getter
+    @Setter
+    private String filterSurname;
+    @Getter
+    @Setter
+    private LocalDate filterBirthDate;
+    @Getter
+    @Setter
+    private Integer filterConstituency;
+    @Getter
+    @Setter
+    private UUID filterUserId;
+
+//    public void init() throws IOException {
+//        try {
+//            PoliticalPartyEntity politicalPartyEntity = politicalPartyService.fetchById(UUID.fromString(id));
+//            politicalPartyEntity.setPoliticians(politicianService.fetchAllByPartyIdEntity(politicalPartyEntity.getId()));
+//            politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
+//
+//
+////            politicians = politicianService.fetchAllByPartyId(UUID.fromString(id));
+//        } catch (Exception e) {
+//            FacesContext.getCurrentInstance()
+//                    .getExternalContext()
+//                    .responseSendError(HttpServletResponse.SC_NOT_FOUND, "Political party not found");
+//        }
+//    }
+
     public void init() throws IOException {
         try {
-            PoliticalPartyEntity politicalPartyEntity = politicalPartyService.fetchById(UUID.fromString(id));
-            politicalPartyEntity.setPoliticians(politicianService.fetchAllByPartyIdEntity(politicalPartyEntity.getId()));
-            politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
-
-
-//            politicians = politicianService.fetchAllByPartyId(UUID.fromString(id));
-        }catch (Exception e){
+            users = userService.fetchAllEntities();
+            loadPartyWithFilteredPoliticians();
+        } catch (Exception e) {
             FacesContext.getCurrentInstance()
                     .getExternalContext()
                     .responseSendError(HttpServletResponse.SC_NOT_FOUND, "Political party not found");
@@ -56,12 +91,39 @@ public class PoliticalPartyJsfElement implements Serializable {
 
     public void deletePolitician(String politicianId) {
         politicianService.deletePoliticianById(UUID.fromString(politicianId));
-        PoliticalPartyEntity politicalPartyEntity = politicalPartyService.fetchById(UUID.fromString(id));
-        politicalPartyEntity.setPoliticians(politicianService.fetchAllByPartyIdEntity(politicalPartyEntity.getId()));
-        politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
+        loadPartyWithFilteredPoliticians();
+//        PoliticalPartyEntity politicalPartyEntity = politicalPartyService.fetchById(UUID.fromString(id));
+//        politicalPartyEntity.setPoliticians(politicianService.fetchAllByPartyIdEntity(politicalPartyEntity.getId()));
+//        politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
     }
 
 //    public String deletePolitician(String politicianId) {
 //        return "/jsf/political_party__view.xhtml?id=" + this.id + "&faces-redirect=true";
 //    }
+
+    public void filter() {
+        loadPartyWithFilteredPoliticians();
+    }
+
+    public void clearFilter() {
+        filterName = null;
+        filterSurname = null;
+        filterBirthDate = null;
+        filterConstituency = null;
+        filterUserId = null;
+        loadPartyWithFilteredPoliticians();
+    }
+
+    private void loadPartyWithFilteredPoliticians() {
+        PoliticalPartyEntity politicalPartyEntity = politicalPartyService.fetchById(UUID.fromString(id));
+        politicalPartyEntity.setPoliticians(politicianService.fetchFilteredByPartyIdEntity(
+                politicalPartyEntity.getId(),
+                filterName,
+                filterSurname,
+                filterBirthDate,
+                filterConstituency,
+                filterUserId
+        ));
+        politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
+    }
 }
