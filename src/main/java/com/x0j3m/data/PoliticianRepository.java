@@ -12,6 +12,7 @@ import jakarta.transaction.Transactional;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -46,7 +47,10 @@ public class PoliticianRepository {
             String surname,
             LocalDate birthDate,
             Integer constituency,
-            UUID userId) {
+            UUID userId,
+            Integer version,
+            LocalDateTime creationDate,
+            LocalDateTime modificationDate) {
 
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
         CriteriaQuery<PoliticianEntity> cq = cb.createQuery(PoliticianEntity.class);
@@ -76,19 +80,44 @@ public class PoliticianRepository {
             predicates.add(cb.equal(root.get("user").get("id"), userId));
         }
 
+        if (version != null) {
+            predicates.add(cb.equal(root.get("version"), version));
+        }
+
+        if (creationDate != null) {
+            predicates.add(cb.equal(root.get("creationDate"), creationDate));
+        }
+
+        if (modificationDate != null) {
+            predicates.add(cb.equal(root.get("modificationDate"), modificationDate));
+        }
+
         cq.where(cb.and(predicates.toArray(new Predicate[0])));
 
         return entityManager.createQuery(cq).getResultList();
     }
 
+//    @Transactional
+//    public List<PoliticianEntity> getAllByPartyId(UUID partyId) {
+//        return entityManager.createQuery(
+//                        "SELECT p FROM PoliticianEntity p WHERE p.politicalParty.id = :partyId",
+//                        PoliticianEntity.class
+//                )
+//                .setParameter("partyId", partyId)
+//                .getResultList();
+//    }
+
     @Transactional
     public List<PoliticianEntity> getAllByPartyId(UUID partyId) {
-        return entityManager.createQuery(
-                        "SELECT p FROM PoliticianEntity p WHERE p.politicalParty.id = :partyId",
-                        PoliticianEntity.class
-                )
-                .setParameter("partyId", partyId)
-                .getResultList();
+        CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+        CriteriaQuery<PoliticianEntity> cq = cb.createQuery(PoliticianEntity.class);
+        Root<PoliticianEntity> root = cq.from(PoliticianEntity.class);
+
+        cq.select(root).where(
+                cb.equal(root.get("politicalParty").get("id"), partyId)
+        );
+
+        return entityManager.createQuery(cq).getResultList();
     }
 
 //    @Transactional

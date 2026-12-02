@@ -55,7 +55,6 @@
                 </div>
             </div>
 
-            <!-- Panel filtrowania polityków -->
             <h:panelGroup id="filterPanel" layout="block" styleClass="filter-box">
                 <div class="filter-grid">
                     <div>
@@ -79,6 +78,28 @@
                         <h:inputText id="filterConstituency" value="#{politicalPartyJsfElement.filterConstituency}"
                                      converterMessage="#{msg['validation.numberFormat']}"/>
                         <h:message for="filterConstituency" styleClass="field-error"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterVersion" value="#{msg['politician.version']}:"/>
+                        <h:inputText id="filterVersion" value="#{politicalPartyJsfElement.filterVersion}"
+                                     converterMessage="#{msg['validation.numberFormat']}"/>
+                        <h:message for="filterVersion" styleClass="field-error"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterCreationDate" value="#{msg['politician.creationDate']}:"/>
+                        <h:inputText id="filterCreationDate" value="#{politicalPartyJsfElement.filterCreationDate}"
+                                     converterMessage="#{msg['validation.dateTimeFormat']}">
+                            <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd HH:mm:ss"/>
+                        </h:inputText>
+                        <h:message for="filterCreationDate" styleClass="field-error"/>
+                    </div>
+                    <div>
+                        <h:outputLabel for="filterModificationDate" value="#{msg['politician.modificationDate']}:"/>
+                        <h:inputText id="filterModificationDate" value="#{politicalPartyJsfElement.filterModificationDate}"
+                                     converterMessage="#{msg['validation.dateTimeFormat']}">
+                            <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd HH:mm:ss"/>
+                        </h:inputText>
+                        <h:message for="filterModificationDate" styleClass="field-error"/>
                     </div>
                     <div>
                         <h:outputLabel for="filterUser" value="#{msg['politician.owner']}:"/>
@@ -129,6 +150,13 @@
                     <f:facet name="header">#{msg['politician.version']}</f:facet>
                     <h:outputText id="versionValue" value="#{politician.version}">
                         <f:passThroughAttribute name="data-version" value="#{politician.version}"/>
+                    </h:outputText>
+                </h:column>
+                <h:column styleClass="table">
+                    <f:facet name="header">#{msg['politician.creationDate']}</f:facet>
+                    <h:outputText id="creationDateValue" value="#{politician.creationDate}">
+                        <f:convertDateTime type="localDateTime" pattern="HH:mm:ss dd.MM.yyyy"/>
+                        <f:passThroughAttribute name="data-creationDate" value="#{politician.creationDate}"/>
                     </h:outputText>
                 </h:column>
                 <h:column styleClass="table">

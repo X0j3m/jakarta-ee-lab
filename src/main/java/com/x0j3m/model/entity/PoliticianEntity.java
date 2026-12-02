@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 @Entity
@@ -38,12 +39,20 @@ public class PoliticianEntity {
     @JoinColumn(name = "user_id")
     private UserEntity user;
 
+    private LocalDateTime creationDate;
     private LocalDateTime modificationDate;
 
     @PrePersist
+    private void prePersist() {
+        LocalDateTime now = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+
+        creationDate = now;
+        modificationDate = now;
+    }
+
     @PreUpdate
     private void update() {
-        this.modificationDate = LocalDateTime.now();
+        this.modificationDate = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
 

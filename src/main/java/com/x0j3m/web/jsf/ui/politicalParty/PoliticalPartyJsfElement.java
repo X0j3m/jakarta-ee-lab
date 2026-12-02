@@ -21,6 +21,7 @@ import lombok.Setter;
 import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -62,6 +63,15 @@ public class PoliticalPartyJsfElement implements Serializable {
     @Getter
     @Setter
     private UUID filterUserId;
+    @Getter
+    @Setter
+    private Integer filterVersion;
+    @Getter
+    @Setter
+    private LocalDateTime filterCreationDate;
+    @Getter
+    @Setter
+    private LocalDateTime filterModificationDate;
 
 //    public void init() throws IOException {
 //        try {
@@ -70,14 +80,14 @@ public class PoliticalPartyJsfElement implements Serializable {
 //            politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
 //
 //
-////            politicians = politicianService.fetchAllByPartyId(UUID.fromString(id));
+
+    /// /            politicians = politicianService.fetchAllByPartyId(UUID.fromString(id));
 //        } catch (Exception e) {
 //            FacesContext.getCurrentInstance()
 //                    .getExternalContext()
 //                    .responseSendError(HttpServletResponse.SC_NOT_FOUND, "Political party not found");
 //        }
 //    }
-
     public void init() throws IOException {
         try {
             users = userService.fetchAllEntities();
@@ -111,6 +121,9 @@ public class PoliticalPartyJsfElement implements Serializable {
         filterBirthDate = null;
         filterConstituency = null;
         filterUserId = null;
+        filterVersion = null;
+        filterCreationDate = null;
+        filterModificationDate = null;
         loadPartyWithFilteredPoliticians();
     }
 
@@ -122,7 +135,10 @@ public class PoliticalPartyJsfElement implements Serializable {
                 filterSurname,
                 filterBirthDate,
                 filterConstituency,
-                filterUserId
+                filterUserId,
+                filterVersion,
+                filterCreationDate,
+                filterModificationDate
         ));
         politicalParty = PoliticalPartyMapper.toDto(politicalPartyEntity);
     }

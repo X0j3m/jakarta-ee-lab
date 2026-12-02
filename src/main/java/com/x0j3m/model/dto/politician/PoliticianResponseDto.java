@@ -15,5 +15,6 @@ public record PoliticianResponseDto(
         String constituency,
         String politicalParty,
         String user,
-        LocalDateTime modificationDate
+        LocalDateTime modificationDate,
+        LocalDateTime creationDate
 ) {}

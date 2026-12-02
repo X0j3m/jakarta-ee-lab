@@ -12,6 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -41,9 +42,13 @@ public class PoliticianService {
             String surname,
             LocalDate birthDate,
             Integer constituency,
-            UUID userId) {
+            UUID userId,
+            Integer version,
+            LocalDateTime createdDate,
+            LocalDateTime modifiedDate
+    ) {
         return politicianRepository.findFilteredByParty(
-                partyId, name, surname, birthDate, constituency, userId);
+                partyId, name, surname, birthDate, constituency, userId, version, createdDate, modifiedDate);
     }
 
     public PoliticianResponseDto fetchById(UUID id) {

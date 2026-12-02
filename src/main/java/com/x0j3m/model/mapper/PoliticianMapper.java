@@ -33,6 +33,7 @@ public class PoliticianMapper {
                 .constituency(String.valueOf(politicianEntity.getConstituency()))
                 .politicalParty(String.valueOf(politicianEntity.getPoliticalParty().getId()))
                 .user(String.valueOf(politicianEntity.getUser().getId()))
+                .creationDate(politicianEntity.getCreationDate())
                 .modificationDate(politicianEntity.getModificationDate())
                 .build();
     }
